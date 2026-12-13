@@ -4,6 +4,10 @@ An automated Gmail customer support agent that monitors your business inbox, tri
 
 Every draft appears as a native Gmail draft inside the conversation thread, ready for human review, editing, and sending.
 
+![Gmail Support Agent Demo](images/Screenshot%202026-12-14%20003008.png)
+
+---
+
 ## ✨ Features
 
 - **Hourly inbox monitoring** via GitHub Actions cron (`0 * * * *`)
@@ -16,19 +20,7 @@ Every draft appears as a native Gmail draft inside the conversation thread, read
 
 ## 🏗️ Architecture
 
-```
-┌─────────────────┐
-│ GitHub Actions  │  (cron: hourly)
-│  Ubuntu Runner  │
-└────────┬────────┘
-         │
-    ┌────┴────┬──────────────┐
-    ▼         ▼              ▼
-┌───────┐ ┌──────────┐ ┌──────────┐
-│ Gmail │ │ Google   │ │ Groq API │
-│ API   │ │ Drive API│ │ (Free)   │
-└───────┘ └──────────┘ └──────────┘
-```
+![System Architecture](images/Screenshot%202026-12-14%20003020.png)
 
 **Data flow:**
 1. GitHub Actions triggers the agent hourly
@@ -57,6 +49,7 @@ Every draft appears as a native Gmail draft inside the conversation thread, read
 Email Automation Agent/
 ├── .github/
 │   └── workflows/agent.yml      # GitHub Actions hourly cron
+├── images/                      # Portfolio screenshots
 ├── .knowledge_cache/            # Cached parsed knowledge documents
 ├── .env.example                 # Environment variable template
 ├── .gitignore
@@ -139,6 +132,8 @@ The workflow (`.github/workflows/agent.yml`) runs every hour and can also be tri
 ## 🏷️ State Management (Gmail Labels)
 
 State is tracked entirely through Gmail labels — no database required.
+
+![Gmail Labels State](images/Screenshot%202026-12-14%20003029.png)
 
 | Label | Meaning |
 |-------|---------|
