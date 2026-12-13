@@ -229,9 +229,3 @@ If the Gmail API does not support `newer_than` directly in the query parameter, 
 | Hallucination rate | <2% of sent replies contain fabricated information (audit monthly) |
 | Coverage | <10% of customer queries flagged as `Needs-Human` due to missing knowledge |
 | Uptime | GitHub Actions cron succeeds >95% of runs (monitor via GitHub’s built-in notifications) |
-
----
-
-*Version: 1.0*  
-*Status: Draft — awaiting engineering review*  
-*Date: 2026-06-14*
